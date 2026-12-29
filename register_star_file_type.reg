@@ -1,0 +1,32 @@
+Windows Registry Editor Version 5.00
+
+; STAR Language file type registration
+; Associates .st files with STAR Language and sets the custom icon.
+;
+; NOTE: This .reg file contains absolute paths and is specific to one machine.
+; For a portable, auto-detecting installation use register_star_file_type.ps1
+; instead (runs under HKEY_CURRENT_USER, no administrator rights required).
+
+[HKEY_CLASSES_ROOT\.st]
+@="StarLanguage.File"
+
+[HKEY_CLASSES_ROOT\StarLanguage.File]
+@="STAR Language Source File"
+"FriendlyTypeName"="STAR Language Source File"
+
+[HKEY_CLASSES_ROOT\StarLanguage.File\DefaultIcon]
+@="C:\path\to\star_language\icon.ico"
+
+[HKEY_CLASSES_ROOT\StarLanguage.File\shell]
+
+[HKEY_CLASSES_ROOT\StarLanguage.File\shell\run]
+@="Run with STAR Language"
+
+[HKEY_CLASSES_ROOT\StarLanguage.File\shell\run\command]
+@="\"python\" -m star_language run \"%1\""
+
+[HKEY_CLASSES_ROOT\StarLanguage.File\shell\edit]
+@="Edit"
+
+[HKEY_CLASSES_ROOT\StarLanguage.File\shell\edit\command]
+@="\"%SystemRoot%\system32\NOTEPAD.EXE\" \"%1\""
